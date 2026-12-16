@@ -1,0 +1,21 @@
+
+{
+  "name": "NOOR - مجموعه مداحی",
+  "short_name": "NOOR",
+  "description": "مجموعه شخصی متن مداحی و روضه",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#11100f",
+  "theme_color": "#11100f",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

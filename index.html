@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="مجموعه شخصی متن مداحی و روضه">
+  <title>NOOR | مجموعه مداحی</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+  <header class="header">
+    <a href="#" class="brand" id="homeLink">NOOR<span>.</span></a>
+
+    <button class="admin-open-btn" id="openAdmin" type="button">
+      <span>＋</span>
+      مدیریت مداحی‌ها
+    </button>
+  </header>
+
+  <main id="homePage">
+
+    <section class="welcome">
+      <div class="welcome-content">
+        <span class="welcome-label">به مجموعه نور خوش آمدید</span>
+        <h1>
+          با نام و یاد
+          <span>اهل‌بیت (ع)</span>
+        </h1>
+        <p>مجموعه‌ای از متن‌های مداحی، روضه و نوحه</p>
+      </div>
+
+      <div class="welcome-decoration">یا حسین (ع)</div>
+      <div class="welcome-circle"></div>
+    </section>
+
+    <section class="search-section">
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="جستجوی نام مداحی یا مداح..."
+          autocomplete="off"
+        >
+      </div>
+    </section>
+
+    <section class="categories">
+      <h2>دسته‌بندی‌ها</h2>
+
+      <div class="category-list">
+        <button class="category active" data-category="all" type="button">همه</button>
+        <button class="category" data-category="روضه" type="button">روضه</button>
+        <button class="category" data-category="شور" type="button">شور</button>
+        <button class="category" data-category="زمینه" type="button">زمینه</button>
+        <button class="category" data-category="واحد" type="button">واحد</button>
+      </div>
+    </section>
+
+    <section class="songs-section">
+      <div class="section-heading">
+        <div>
+          <h2>مداحی‌های من</h2>
+          <p>مجموعه متن‌های ذخیره‌شده</p>
+        </div>
+        <span id="songCount">۰ مداحی</span>
+      </div>
+
+      <div class="songs-grid" id="songsGrid"></div>
+
+      <div id="emptyMessage" class="empty-message" hidden>
+        <div class="empty-icon">♪</div>
+        <h3>مداحی پیدا نشد</h3>
+        <p>نام دیگری را جستجو کن یا مداحی جدید اضافه کن.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- صفحه مطالعه مداحی -->
+  <section id="readerPage" class="reader-page" hidden>
+    <div class="reader-top">
+      <button id="backButton" class="reader-back" type="button">
+        ← بازگشت
+      </button>
+      <span class="reader-brand">NOOR.</span>
+    </div>
+
+    <div class="reader-content">
+      <span id="readerCategory" class="reader-category"></span>
+      <h1 id="readerTitle"></h1>
+
+      <div class="reader-tools">
+        <button id="fontMinus" type="button">A-</button>
+        <button id="fontPlus" type="button">A+</button>
+        <button id="copyButton" type="button">کپی متن</button>
+        <button id="fullscreenButton" type="button">تمام صفحه</button>
+      </div>
+
+      <div id="readerText" class="reader-text"></div>
+      <p class="reader-footer">یا حسین (ع)</p>
+    </div>
+  </section>
+
+  <!-- صفحه ورود مدیریت -->
+  <section class="login-page" id="loginPage" hidden>
+    <div class="login-box">
+      <div class="footer-logo">NOOR.</div>
+      <h2>ورود به پنل مدیریت</h2>
+      <p>برای مدیریت مداحی‌ها رمز عبور را وارد کن.</p>
+
+      <form id="loginForm">
+        <input
+          type="password"
+          id="adminPassword"
+          placeholder="رمز عبور"
+          required
+          autocomplete="current-password"
+        >
+        <button type="submit">ورود به پنل</button>
+      </form>
+
+      <p id="loginMessage" class="login-message" aria-live="polite"></p>
+      <button type="button" id="backFromLogin" class="login-back">
+        بازگشت به صفحه اصلی
+      </button>
+    </div>
+  </section>
+
+  <!-- پنل مدیریت -->
+  <section class="admin-page" id="adminPage" hidden>
+    <div class="admin-container">
+
+      <div class="admin-header">
+        <div>
+          <span class="admin-label">NOOR MANAGEMENT</span>
+          <h2 id="formTitle">افزودن مداحی جدید</h2>
+          <p>مداحی‌های مجموعه را از این قسمت مدیریت کن.</p>
+        </div>
+
+        <button id="closeAdmin" class="close-admin" type="button">✕</button>
+      </div>
+
+      <form id="songForm">
+        <label for="songName">نام مداحی</label>
+        <input
+          type="text"
+          id="songName"
+          placeholder="مثلاً: شب‌های دلتنگی"
+          maxlength="100"
+          required
+        >
+
+        <label for="singerName">نام مداح</label>
+        <input
+          type="text"
+          id="singerName"
+          placeholder="مثلاً: حاج ..."
+          maxlength="100"
+          required
+        >
+
+        <label for="songCategory">دسته‌بندی</label>
+        <select id="songCategory" required>
+          <option value="روضه">روضه</option>
+          <option value="شور">شور</option>
+          <option value="زمینه">زمینه</option>
+          <option value="واحد">واحد</option>
+        </select>
+
+        <label for="songText">متن کامل مداحی</label>
+        <textarea
+          id="songText"
+          rows="13"
+          placeholder="متن کامل مداحی را اینجا بنویس..."
+          required
+        ></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="save-song" id="saveSongButton">
+            ثبت مداحی
+          </button>
+
+          <button
+            type="button"
+            id="cancelEdit"
+            class="cancel-edit"
+            hidden
+          >
+            لغو ویرایش
+          </button>
+        </div>
+      </form>
+
+      <p id="adminMessage" class="admin-message" aria-live="polite"></p>
+
+      <div class="admin-songs-section">
+        <div class="admin-list-heading">
+          <h3>مداحی‌های ثبت‌شده</h3>
+          <span id="adminSongCount">۰ مداحی</span>
+        </div>
+
+        <div id="adminSongsList" class="admin-songs-list"></div>
+      </div>
+
+      <button type="button" id="logoutButton" class="admin-logout">
+        خروج از پنل مدیریت
+      </button>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">NOOR.</div>
+    <p>با عشق اهل‌بیت (ع)</p>
+    <span>مجموعه شخصی مداحی‌ها</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
